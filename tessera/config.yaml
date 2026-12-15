@@ -1,0 +1,26 @@
+name: Tessera
+version: "0.4.0"
+slug: tessera
+description: Your own music library, podcasts and radio
+url: https://github.com/martial-plains/tessera-home-assistant
+image: ghcr.io/martial-plains/tessera-addon
+arch:
+  - amd64
+  - aarch64
+init: false
+host_network: true
+startup: application
+boot: auto
+ports:
+  8765/tcp: 8765
+ports_description:
+  8765/tcp: Tessera web interface
+webui: http://[HOST]:[PORT:8765]/
+watchdog: http://[HOST]:[PORT:8765]/api/langs
+map:
+  - media:ro
+  - share:ro
+options:
+  password: ""
+schema:
+  password: password

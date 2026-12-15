@@ -1,0 +1,8 @@
+configuration:
+  password:
+    name: Setup code
+    description: >-
+      Required. You type it once when you create the first profile, and speakers use it to
+      reach Tessera. Pick a long one. Changing it later does not affect existing profiles.
+network:
+  8765/tcp: Tessera web interface
