@@ -26,7 +26,7 @@ jobs:
             exit 1
           fi
           ref="${{ inputs.tessera_ref }}"
-          [ -n "$ref" ] || ref="v$version"
+          [ -n "$ref" ] || ref="v0.4.0"
           owner=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "ref=$ref" >> "$GITHUB_OUTPUT"

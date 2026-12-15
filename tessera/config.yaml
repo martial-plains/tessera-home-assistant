@@ -17,7 +17,6 @@ ports:
   8765/tcp: 8765
 ports_description:
   8765/tcp: Tessera web interface
-webui: http://[HOST]:[PORT:8765]/
 map:
   - media:ro
   - share:ro
