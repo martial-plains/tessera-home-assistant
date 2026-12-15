@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1
+
+- Add Home Assistant ingress support so Tessera opens as a sidebar app (like other HA apps).
+- Pass the configured setup code to Tessera on startup.
+
 ## 0.4.0
 
 - The add-on now uses the host network. Speakers and TVs found by DLNA or Chromecast are discovered on your

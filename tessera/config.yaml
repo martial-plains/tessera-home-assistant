@@ -1,5 +1,5 @@
 name: Tessera
-version: "0.4.0"
+version: "0.4.1"
 slug: tessera
 description: Your own music library, podcasts and radio
 url: https://github.com/martial-plains/tessera-home-assistant
@@ -9,6 +9,10 @@ arch:
   - aarch64
 init: false
 host_network: true
+ingress: true
+ingress_port: 8765
+panel_icon: mdi:music-box-multiple
+panel_title: Tessera
 ports:
   8765/tcp: 8765
 ports_description:

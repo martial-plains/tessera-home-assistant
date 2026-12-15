@@ -4,8 +4,8 @@ Your own music library, podcasts, video and radio, with profiles, a shared colle
 
 ## First start
 
-1. Open the Configuration tab and enter a **setup code**. Pick a long one.
-2. Start the add-on and open the web interface (or go to `http://YOUR-HOME-ASSISTANT-IP:8765`).
+1. Open the **Configuration** tab and enter a **setup code**. Pick a long one.
+2. Start the add-on, then open **Tessera** from the sidebar (or open `http://YOUR-HOME-ASSISTANT-IP:8765`).
 3. Create the first profile. When it asks for the setup code, type the one from step 1.
 4. In Settings > Music Providers > Add Provider > Folder on this computer, add a path such as `/media/music`.
 
