@@ -7,6 +7,22 @@ ARG TESSERA_REF=v0.4.0
 ADD https://github.com/${TESSERA_REPO}/archive/refs/tags/${TESSERA_REF}.tar.gz /tessera.tar.gz
 RUN mkdir /src && tar xzf /tessera.tar.gz --strip-components=1 -C /src
 WORKDIR /src
+# Make the web UI work behind Home Assistant ingress (served under a subpath).
+RUN apk add --no-cache python3 && python3 - <<'PY'
+from pathlib import Path
+for name in ('web/index.html', 'web/sw.js'):
+    p = Path(name)
+    s = p.read_text()
+    s = s.replace('href="/manifest.json"', 'href="manifest.json"')
+    s = s.replace('register("/sw.js")', 'register("sw.js")')
+    for prefix in ('/api/', '/audio/', '/art/', '/artistart/', '/fedaudio/', '/offline/'):
+        s = s.replace(f'"{prefix}', f'"{prefix[1:]}')
+        s = s.replace(f"'{prefix}", f"'{prefix[1:]}")
+    for exact in ('/offline', '/api'):
+        s = s.replace(f'"{exact}"', f'"{exact[1:]}"')
+        s = s.replace(f"'{exact}'", f"'{exact[1:]}'")
+    p.write_text(s)
+PY
 RUN cargo build --release --locked
 
 FROM alpine:3.21
