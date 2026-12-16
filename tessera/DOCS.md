@@ -53,3 +53,9 @@ look under the Supervisor's `addons/data` folder for the two add-ons. Start Tess
 ## Connecting your music
 
 Open Tessera, then Settings, Music Providers, Add. Pick **Network share** to read music from a NAS or PC (type the server, share, user and password), or **Folder here** for a folder Home Assistant already gives the add-on, such as `/media/Music` or `/share/Music`. The add-on can read `/media` and `/share`, read-only.
+
+## Opening Tessera in Home Assistant
+
+After starting the add-on, a **Tessera** item appears in the Home Assistant sidebar. It opens Tessera inside the Home Assistant app on your phone or computer, with no browser needed. If the item doesn't show, turn on "Show in sidebar" on the add-on's page. Sign-in to Tessera is separate from your Home Assistant sign-in.
+
+Songs still play on the device you are using. To play on speakers, use the speaker button in Tessera.

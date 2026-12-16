@@ -14,7 +14,7 @@ FROM alpine:3.21
 RUN apk add --no-cache chromaprint python3
 COPY --from=build /src/target/release/tessera /usr/local/bin/tessera
 # Home Assistant keeps /data between restarts and includes it in backups.
-ENV CRATE_DB=/data/crate.db CRATE_NO_BROWSER=1 CRATE_REQUIRE_PASSWORD=1
+ENV CRATE_DB=/data/crate.db CRATE_NO_BROWSER=1 CRATE_REQUIRE_PASSWORD=1 CRATE_INGRESS=172.30.32.2
 EXPOSE 8765
 # Replaces the old "watchdog" option: Docker marks the container unhealthy if the page stops answering.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 CMD wget -q -O /dev/null http://127.0.0.1:8765/api/langs || exit 1
