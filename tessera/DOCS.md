@@ -4,8 +4,8 @@ Your own music library, podcasts, video and radio, with profiles, a shared colle
 
 ## First start
 
-1. Open the **Configuration** tab and enter a **setup code**. Pick a long one.
-2. Start the add-on, then open **Tessera** from the sidebar (or open `http://YOUR-HOME-ASSISTANT-IP:8765`).
+1. Open the Configuration tab and enter a **setup code**. Pick a long one.
+2. Start the add-on and open the web interface (or go to `http://YOUR-HOME-ASSISTANT-IP:8765`).
 3. Create the first profile. When it asks for the setup code, type the one from step 1.
 4. In Settings > Music Providers > Add Provider > Folder on this computer, add a path such as `/media/music`.
 
@@ -49,3 +49,7 @@ look under the Supervisor's `addons/data` folder for the two add-ons. Start Tess
 - **Page won't load:** check the Log tab. Tessera prints the address it is listening on.
 - **"Enter the setup code":** the code is the value in the Configuration tab.
 - **A folder looks empty:** make sure the path starts with `/media` or `/share`.
+
+## Connecting your music
+
+Open Tessera, then Settings, Music Providers, Add. Pick **Network share** to read music from a NAS or PC (type the server, share, user and password), or **Folder here** for a folder Home Assistant already gives the add-on, such as `/media/Music` or `/share/Music`. The add-on can read `/media` and `/share`, read-only.
