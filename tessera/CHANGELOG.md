@@ -1,10 +1,16 @@
 # Changelog
 
-## 0.4.0
+## 0.5.1
 
-- Tessera now opens inside the Home Assistant app, from its own Tessera item in the sidebar (and on your phone), the same way
-  Music Assistant does. The web address on port 8765 still works too. Only Home Assistant administrators see the sidebar item.
-- New app icon.
+- Add Home Assistant ingress sidebar support (open Tessera inside Home Assistant).
+- Build against Tessera v0.5.0.
+
+## 0.5.0
+
+- Simplify the add-on runtime and remove the ingress wrapper.
+- Run Tessera directly with a built-in health check.
+
+## 0.4.0
 
 - The add-on now uses the host network. Speakers and TVs found by DLNA or Chromecast are discovered on your
   home network, and they can reach Tessera at the Home Assistant machine's own address, so

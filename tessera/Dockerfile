@@ -3,7 +3,7 @@
 FROM rust:1-alpine AS build
 RUN apk add --no-cache musl-dev gcc
 ARG TESSERA_REPO=martial-plains/tessera
-ARG TESSERA_REF=v0.4.0
+ARG TESSERA_REF=v0.5.0
 ADD https://github.com/${TESSERA_REPO}/archive/refs/tags/${TESSERA_REF}.tar.gz /tessera.tar.gz
 RUN mkdir /src && tar xzf /tessera.tar.gz --strip-components=1 -C /src
 WORKDIR /src
