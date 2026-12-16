@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.2
+
+- Simplify the add-on runtime and remove the ingress wrapper.
+- Run Tessera directly with a built-in health check.
+
 ## 0.4.0
 
 - The add-on now uses the host network. Speakers and TVs found by DLNA or Chromecast are discovered on your
