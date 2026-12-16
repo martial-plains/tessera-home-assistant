@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
     inputs:
       tessera_ref:
-        description: Tessera source tag to build (for example v0.4.0)
-        required: true
+        description: Tessera source tag to build (for example v0.5.0). Leave empty to use the Dockerfile default.
+        required: false
 jobs:
   version:
     runs-on: ubuntu-latest
@@ -26,7 +26,6 @@ jobs:
             exit 1
           fi
           ref="${{ inputs.tessera_ref }}"
-          [ -n "$ref" ] || ref="v$version"
           owner=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
@@ -53,13 +52,22 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build args
+        id: build_args
+        run: |
+          {
+            echo "value<<EOF"
+            echo "TESSERA_REPO=${{ needs.version.outputs.repo }}"
+            if [ -n "${{ needs.version.outputs.ref }}" ]; then
+              echo "TESSERA_REF=${{ needs.version.outputs.ref }}"
+            fi
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
       - uses: docker/build-push-action@v6
         with:
           context: ./tessera
           push: true
-          build-args: |
-            TESSERA_REPO=${{ needs.version.outputs.repo }}
-            TESSERA_REF=${{ needs.version.outputs.ref }}
+          build-args: ${{ steps.build_args.outputs.value }}
           tags: ${{ needs.version.outputs.image }}:${{ needs.version.outputs.version }}-${{ matrix.arch }}
   manifest:
     needs: [version, build]
