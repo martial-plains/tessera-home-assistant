@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.2
+## 0.5.0
 
 - Simplify the add-on runtime and remove the ingress wrapper.
 - Run Tessera directly with a built-in health check.
